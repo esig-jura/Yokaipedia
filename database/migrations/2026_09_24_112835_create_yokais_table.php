@@ -14,13 +14,11 @@ return new class extends Migration
         Schema::create('yokais', function (Blueprint $table) {
             $table->id();
             $table->string('nom');
-            $table->string('nom_japonais');
             $table->text('description');
-            $table->integer('niveau_danger');
             $table->string('image_url')->nullable();
-            //$table->foreignId('type_id')->constrained();
-            //$table->foreignId('region_id')->constrained();
             $table->text('faiblesse')->nullable();
+            //$table->foreignId('pays_id')->constrained();
+            //$table->foreignId('dangers_id')->constrained();
             $table->timestamps();
         });
     }

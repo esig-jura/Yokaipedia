@@ -1,4 +1,4 @@
-@extends('yokai.base')
+@extends('base')
 
 @section('content')
     <h1>Bestiaire</h1>

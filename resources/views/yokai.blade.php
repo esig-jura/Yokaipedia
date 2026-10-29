@@ -1,7 +1,7 @@
 @extends('base')
 
 @section('content')
-    <h1>Bestiaire</h1>
+    <h1>ようかい</h1>
     <hr>
     @forelse($yokais as $yokai)
         <div>

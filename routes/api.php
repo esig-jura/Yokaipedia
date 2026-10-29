@@ -8,6 +8,5 @@ use Illuminate\Support\Facades\Route;
 })->middleware('auth:sanctum');*/
 
 Route::get('/yokai', function () {
-    $yokais = \App\Models\Yokai::all([]);
-    return $yokais;
+    return \App\Models\Yokai::all();
 });

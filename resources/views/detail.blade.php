@@ -15,6 +15,14 @@
             <td>Faiblesse</td>
             <td>{{ $yokai->faiblesse ?? 'Inconnue' }}</td>
         </tr>
+        <tr>
+            <td>Pays</td>
+            <td>{{ $yokai->pays->nom }}</td>
+        </tr>
+        <tr>
+            <td>Danger</td>
+            <td>{{ $yokai->danger->niveau }}</td>
+        </tr>
     </table>
     <p><a href="{{ route('yokais.index') }}">← Retour à la liste</a></p>
 @endsection

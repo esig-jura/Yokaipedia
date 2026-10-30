@@ -7,6 +7,7 @@
         <div>
             <p>
                 {{ $yokai->nom }}
+                <span>{{ $yokai->pays->nom }} · {{ $yokai->danger->niveau }}</span>
                 <a href="{{ route('yokais.show', ['id' => $yokai->id]) }}">détail</a>
             </p>
         </div>

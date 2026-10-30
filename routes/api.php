@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\YokaiController;
+use App\Http\Middleware\EstAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -21,4 +23,11 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Déconnexion : supprime le token utilisé
     Route::post('/logout', [AuthController::class, 'logout']);
+});
+
+// Routes réservées aux admins : créer, modifier, supprimer un yōkai
+Route::middleware(['auth:sanctum', EstAdmin::class])->group(function () {
+    Route::post('/yokai', [YokaiController::class, 'store']);
+    Route::put('/yokai/{id}', [YokaiController::class, 'update']);
+    Route::delete('/yokai/{id}', [YokaiController::class, 'destroy']);
 });

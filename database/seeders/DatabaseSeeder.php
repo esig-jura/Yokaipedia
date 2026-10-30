@@ -21,8 +21,11 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
-        $this->call(PaysSeeder::class);
-        $this->call(DangerSeeder::class);
-        $this->call(YokaiSeeder::class);
+
+        $this->call([
+            PaysSeeder::class,
+            DangerSeeder::class,
+            YokaiSeeder::class,
+        ]);
     }
 }

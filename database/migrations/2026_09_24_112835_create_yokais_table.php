@@ -17,8 +17,8 @@ return new class extends Migration
             $table->text('description');
             $table->string('image_url')->nullable();
             $table->text('faiblesse')->nullable();
-            //$table->foreignId('pays_id')->constrained();
-            //$table->foreignId('dangers_id')->constrained();
+            $table->foreignId('pays_id')->constrained('pays');
+            $table->foreignId('danger_id')->constrained('dangers');
             $table->timestamps();
         });
     }

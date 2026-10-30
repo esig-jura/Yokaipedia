@@ -26,6 +26,7 @@ class DatabaseSeeder extends Seeder
             PaysSeeder::class,
             DangerSeeder::class,
             YokaiSeeder::class,
+            RoleSeeder::class
         ]);
     }
 }

@@ -10,14 +10,14 @@ class YokaiController extends Controller
     public function index(): View
     {
         return view('yokai', [
-            'yokais' => Yokai::all(),
+            'yokais' => Yokai::with(['pays', 'danger'])->get(),
         ]);
     }
 
     public function show(string $id): View
     {
         return view('detail', [
-            'yokai' => Yokai::findOrFail($id),
+            'yokai' => Yokai::with(['pays', 'danger'])->findOrFail($id),
         ]);
     }
 }

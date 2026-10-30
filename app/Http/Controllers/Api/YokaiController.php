@@ -1,0 +1,53 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Models\Yokai;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+
+class YokaiController extends Controller
+{
+    public function store(Request $request): JsonResponse
+    {
+        $donnees = $request->validate([
+            'nom' => ['required', 'string', 'max:255'],
+            'description' => ['required', 'string'],
+            'image_url' => ['nullable', 'url', 'max:255'],
+            'faiblesse' => ['nullable', 'string'],
+            'pays_id' => ['required', 'exists:pays,id'],
+            'danger_id' => ['required', 'exists:dangers,id'],
+        ]);
+
+        $yokai = Yokai::create($donnees);
+
+        return response()->json($yokai, 201);
+    }
+
+    public function update(Request $request, string $id): JsonResponse
+    {
+        $yokai = Yokai::findOrFail($id);
+
+        $donnees = $request->validate([
+            'nom' => ['sometimes', 'string', 'max:255'],
+            'description' => ['sometimes', 'string'],
+            'image_url' => ['nullable', 'url', 'max:255'],
+            'faiblesse' => ['nullable', 'string'],
+            'pays_id' => ['sometimes', 'exists:pays,id'],
+            'danger_id' => ['sometimes', 'exists:dangers,id'],
+        ]);
+
+        $yokai->update($donnees);
+
+        return response()->json($yokai);
+    }
+
+    public function destroy(string $id): Response
+    {
+        Yokai::findOrFail($id)->delete();
+
+        return response()->noContent();
+    }
+}

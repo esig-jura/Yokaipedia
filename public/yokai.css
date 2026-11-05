@@ -43,7 +43,75 @@ nav a {
     font-size: 1.05rem;
 }
 nav a:hover { color: var(--or); }
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0.75rem 1.5rem;
+}
 
+/* pousse l'élément tout à droite de la bannière */
+.nav-right {
+    margin-left: auto;
+}
+
+nav form {
+    margin: 0;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.5rem 1.25rem;
+    background: #c0392b;
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+    background: #a93226;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+nav ul li.nav-right {
+    margin-left: auto;
+}
+
+nav ul li.nav-right a.btn,
+nav ul li form button.btn {
+    display: inline-block;
+    padding: 0.5rem 1.25rem;
+    background: #c0392b;
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: normal;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+nav ul li.nav-right a.btn:hover,
+nav ul li form button.btn:hover {
+    background: #a93226;
+}
 /* Contenu principal : cadre double façon rouleau */
 main {
     flex: 1;

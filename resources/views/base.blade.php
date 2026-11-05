@@ -10,6 +10,19 @@
 <nav>
     <ul>
         <li><a href="{{ route('yokais.index') }}">Bestiaire</a></li>
+        @auth
+            <li class="nav-right">{{ auth()->user()->nom }}</li>
+            <li>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="btn">Déconnexion</button>
+                </form>
+            </li>
+        @else
+            <li class="nav-right">
+                <a href="{{ route('login') }}" class="btn">Se connecter</a>
+            </li>
+        @endauth
     </ul>
 </nav>
 <main>

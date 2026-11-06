@@ -1,0 +1,40 @@
+@extends('admin.layout')
+
+@section('content')
+    <div class="entete">
+        <h1>Gestion des yōkais</h1>
+        <button disabled>+ Ajouter un yōkai</button>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Pays</th>
+            <th>Danger</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        @forelse($yokais as $yokai)
+            <tr>
+                <td>{{ $yokai->id }}</td>
+                <td>{{ $yokai->nom }}</td>
+                <td>{{ $yokai->pays?->nom ?? '—' }}</td>
+                <td>{{ $yokai->danger?->niveau ?? '—' }}</td>
+                <td>
+                    <button disabled>Modifier</button>
+                    <button disabled>Supprimer</button>
+                </td>
+            </tr>
+        @empty
+            <tr>
+                <td colspan="5">Aucun yōkai.</td>
+            </tr>
+        @endforelse
+        </tbody>
+    </table>
+
+    {{ $yokais->links('pagination::bootstrap-4') }}
+@endsection

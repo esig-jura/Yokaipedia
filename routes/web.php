@@ -19,4 +19,6 @@ Route::middleware(['auth', EstAdmin::class])
     ->name('admin.')
     ->group(function () {
         Route::get('/yokais', [AdminYokaiController::class, 'index'])->name('yokais.index');
+        Route::get('/yokais/create', [AdminYokaiController::class, 'create'])->name('yokais.create');
+        Route::post('/yokais', [AdminYokaiController::class, 'store'])->name('yokais.store');
     });

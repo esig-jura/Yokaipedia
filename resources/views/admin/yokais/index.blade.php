@@ -3,7 +3,10 @@
 @section('content')
     <div class="entete">
         <h1>Gestion des yōkais</h1>
-        <button disabled>+ Ajouter un yōkai</button>
+        <a href="{{ route('admin.yokais.create') }}" class="bouton">+ Ajouter un yōkai</a>
+            @if(session('succes'))
+                <p class="succes">{{ session('succes') }}</p>
+            @endif
     </div>
 
     <table>

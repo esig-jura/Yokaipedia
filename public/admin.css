@@ -97,3 +97,29 @@ button:disabled { opacity: .5; cursor: not-allowed; }
     color: inherit;
 }
 .pagination .active span { background: var(--shu); color: var(--washi); border-color: var(--shu); }
+/* Bouton « Ajouter » (lien) */
+.bouton {
+    padding: .4rem .9rem;
+    background: var(--shu);
+    color: var(--washi);
+    text-decoration: none;
+}
+
+/* Formulaire */
+.formulaire { max-width: 600px; margin-top: 1.2rem; }
+.formulaire label { display: block; margin-bottom: .2rem; letter-spacing: .05em; }
+.formulaire input[type="text"],
+.formulaire textarea,
+.formulaire select {
+    width: 100%;
+    padding: .5rem;
+    border: 1px solid var(--or);
+    background: rgba(255, 255, 255, 0.6);
+    font-family: inherit;
+}
+.formulaire button { background: var(--shu); color: var(--washi); border-color: var(--shu); }
+.formulaire a { margin-left: .8rem; color: var(--shu); }
+
+/* Messages */
+.erreur { display: block; color: var(--shu); font-size: .9rem; }
+.succes { margin-top: 1rem; padding: .6rem 1rem; border: 1px solid var(--or); background: var(--washi-fonce); }

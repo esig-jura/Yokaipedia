@@ -123,3 +123,13 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 /* Messages */
 .erreur { display: block; color: var(--shu); font-size: .9rem; }
 .succes { margin-top: 1rem; padding: .6rem 1rem; border: 1px solid var(--or); background: var(--washi-fonce); }
+
+/* Lien « Modifier » dans le tableau */
+.lien-action {
+    padding: .4rem .9rem;
+    border: 1px solid var(--kuro);
+    background: var(--washi);
+    color: var(--sumi);
+    text-decoration: none;
+}
+.lien-action:hover { background: var(--kuro); color: var(--washi); }

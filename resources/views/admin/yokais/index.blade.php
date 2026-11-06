@@ -27,7 +27,7 @@
                 <td>{{ $yokai->pays?->nom ?? '—' }}</td>
                 <td>{{ $yokai->danger?->niveau ?? '—' }}</td>
                 <td>
-                    <button disabled>Modifier</button>
+                    <a href="{{ route('admin.yokais.edit', $yokai) }}" class="lien-action">Modifier</a>
                     <button disabled>Supprimer</button>
                 </td>
             </tr>

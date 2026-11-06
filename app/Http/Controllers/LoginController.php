@@ -25,6 +25,12 @@ class LoginController extends Controller
 
         if (Auth::attempt($donnees)) {
             $request->session()->regenerate();
+
+            // Admin : back-office, utilisateur normal : liste publique
+            if (Auth::user()->role?->nom === 'admin') {
+                return redirect()->route('admin.yokais.index');
+            }
+
             return redirect()->route('yokais.index');
         }
 

@@ -46,4 +46,38 @@ class YokaiController extends Controller
             ->route('admin.yokais.index')
             ->with('success', 'Yōkai créé avec succès !');
     }
+
+    // Affiche le formulaire de modification
+    public function edit(Yokai $yokai): View
+    {
+        return view('admin.yokais.edit', [
+            'yokai' => $yokai,
+            'listePays' => Pays::orderBy('nom')->get(),
+            'dangers' => Danger::orderBy('niveau')->get(),
+        ]);
+    }
+
+// Valide puis met à jour le yōkai
+    public function update(Request $request, Yokai $yokai): RedirectResponse
+    {
+        $donnees = $request->validate($this->regles());
+
+        $yokai->update($donnees);
+
+        return redirect()
+            ->route('admin.yokais.index')
+            ->with('succes', 'Yōkai modifié.');
+    }
+
+// Règles de validation communes à l'ajout et à la modification
+    private function regles(): array
+    {
+        return [
+            'nom' => ['required', 'string', 'max:255'],
+            'description' => ['required', 'string'],
+            'faiblesse' => ['nullable', 'string'],
+            'pays_id' => ['required', 'exists:pays,id'],
+            'danger_id' => ['required', 'exists:dangers,id'],
+        ];
+    }
 }

@@ -1,0 +1,99 @@
+/* Palette : même que la page d'accueil (voir :root de yokai.css) */
+:root {
+    --washi: #f3ead7;
+    --washi-fonce: #e6d9bc;
+    --sumi: #1f1b18;
+    --kuro: #2a2420;
+    --shu: #b4282d;
+    --or: #b08d3c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    display: flex;
+    min-height: 100vh;
+    font-family: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", "MS PMincho", serif;
+    background: var(--washi);
+    color: var(--sumi);
+}
+
+/* Menu latéral */
+.menu {
+    width: 230px;
+    background: var(--kuro);
+    color: var(--washi);
+    border-right: 4px solid var(--shu);
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+}
+.menu h2 { font-size: 1rem; letter-spacing: .15em; margin: 0 0 1.5rem; }
+.menu nav { display: flex; flex-direction: column; gap: .3rem; flex: 1; }
+.menu nav a, .menu nav span {
+    padding: .5rem .8rem;
+    text-decoration: none;
+    color: inherit;
+    letter-spacing: .1em;
+}
+.menu nav a:hover { color: var(--or); }
+.menu nav a.actif { background: var(--shu); color: var(--washi); }
+.menu nav .bientot { color: #8a7f73; }
+.compte { font-size: .9rem; }
+.compte a { display: block; margin-bottom: .5rem; color: var(--or); text-decoration: none; }
+
+/* Contenu */
+.contenu { flex: 1; padding: 1.5rem 2rem; }
+.entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--shu);
+    padding-bottom: .5rem;
+}
+h1 { margin: 0; letter-spacing: .1em; }
+
+/* Tableau */
+table {
+    width: 100%;
+    margin-top: 1.2rem;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid var(--or);
+}
+th, td { padding: .7rem 1rem; text-align: left; border-bottom: 1px dotted var(--or); }
+th { background: var(--washi-fonce); color: var(--shu); letter-spacing: .1em; }
+
+/* Boutons */
+button {
+    padding: .4rem .9rem;
+    border: 1px solid var(--kuro);
+    background: var(--washi);
+    color: var(--sumi);
+    font-family: inherit;
+    cursor: pointer;
+}
+button:hover:not(:disabled) { background: var(--kuro); color: var(--washi); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.entete button { background: var(--shu); color: var(--washi); border-color: var(--shu); }
+.compte button { width: 100%; }
+
+/* Pagination */
+.pagination {
+    display: flex;
+    gap: .4rem;
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+    margin-top: 1.2rem;
+}
+.pagination .page-link, .pagination span {
+    display: block;
+    padding: .4rem .8rem;
+    border: 1px solid var(--or);
+    background: var(--washi);
+    text-decoration: none;
+    color: inherit;
+}
+.pagination .active span { background: var(--shu); color: var(--washi); border-color: var(--shu); }

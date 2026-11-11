@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Route;
 
 // Liste de tous les yōkais (publique)
 Route::get('/yokai', function () {
-    return \App\Models\Yokai::all();
+    return \App\Models\Yokai::with('pays')->get();
 });
 
 // Connexion : renvoie un token si l'email et le mot de passe sont valides

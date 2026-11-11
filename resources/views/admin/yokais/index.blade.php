@@ -24,7 +24,16 @@
             <tr>
                 <td>{{ $yokai->id }}</td>
                 <td>{{ $yokai->nom }}</td>
-                <td>{{ $yokai->pays?->nom ?? '—' }}</td>
+                <td>
+                <td>
+                    @if($yokai->pays)
+                        <img src="https://flags.restcountries.com/v5/w160/{{ strtolower($yokai->pays->code) }}.png"
+                             alt="Drapeau {{ $yokai->pays->nom }}" height="16">
+                        {{ $yokai->pays->nom }}
+                    @else
+                        —
+                    @endif
+                </td>
                 <td>{{ $yokai->danger?->niveau ?? '—' }}</td>
                 <td>
                     <a href="{{ route('admin.yokais.edit', $yokai) }}" class="lien-action">Modifier</a>

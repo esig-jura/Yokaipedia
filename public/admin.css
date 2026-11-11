@@ -133,3 +133,7 @@ button:disabled { opacity: .5; cursor: not-allowed; }
     text-decoration: none;
 }
 .lien-action:hover { background: var(--kuro); color: var(--washi); }
+/* Formulaire de suppression, aligné avec « Modifier » */
+.form-supprimer { display: inline; }
+.form-supprimer button { border-color: var(--shu); color: var(--shu); }
+.form-supprimer button:hover { background: var(--shu); color: var(--washi); }

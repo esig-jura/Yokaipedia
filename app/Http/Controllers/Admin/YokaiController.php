@@ -80,4 +80,13 @@ class YokaiController extends Controller
             'danger_id' => ['required', 'exists:dangers,id'],
         ];
     }
+    // Supprime le yōkai
+    public function destroy(Yokai $yokai): RedirectResponse
+    {
+        $yokai->delete();
+
+        return redirect()
+            ->route('admin.yokais.index')
+            ->with('succes', 'Yōkai supprimé.');
+    }
 }

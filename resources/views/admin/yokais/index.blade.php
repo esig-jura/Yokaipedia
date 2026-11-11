@@ -28,7 +28,13 @@
                 <td>{{ $yokai->danger?->niveau ?? '—' }}</td>
                 <td>
                     <a href="{{ route('admin.yokais.edit', $yokai) }}" class="lien-action">Modifier</a>
-                    <button disabled>Supprimer</button>
+                    <form method="POST" action="{{ route('admin.yokais.destroy', $yokai) }}"
+                          class="form-supprimer"
+                          onsubmit="return confirm('Supprimer ce yōkai ?');">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit">Supprimer</button>
+                    </form>
                 </td>
             </tr>
         @empty

@@ -23,4 +23,5 @@ Route::middleware(['auth', EstAdmin::class])
         Route::post('/yokais', [AdminYokaiController::class, 'store'])->name('yokais.store');
         Route::get('/yokais/{yokai}/edit', [AdminYokaiController::class, 'edit'])->name('yokais.edit');
         Route::put('/yokais/{yokai}', [AdminYokaiController::class, 'update'])->name('yokais.update');
+        Route::delete('/yokais/{yokai}', [AdminYokaiController::class, 'destroy'])->name('yokais.destroy');
     });

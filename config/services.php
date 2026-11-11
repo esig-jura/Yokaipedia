@@ -35,4 +35,7 @@ return [
         ],
     ],
 
+    'restcountries' => [
+        'key' => env('RESTCOUNTRIES_KEY'),
+    ],
 ];

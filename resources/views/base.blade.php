@@ -11,6 +11,9 @@
     <ul>
         <li><a href="{{ route('yokais.index') }}">Bestiaire</a></li>
         @auth
+            @if(auth()->user()->role?->nom === 'admin')
+                <li><a href="{{ route('admin.yokais.index') }}">Administration</a></li>
+            @endif
             <li class="nav-right">{{ auth()->user()->nom }}</li>
             <li>
                 <form method="POST" action="{{ route('logout') }}">

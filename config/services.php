@@ -36,6 +36,7 @@ return [
     ],
 
     'restcountries' => [
+        'url' => env('RESTCOUNTRIES_URL'),
         'key' => env('RESTCOUNTRIES_KEY'),
     ],
 ];

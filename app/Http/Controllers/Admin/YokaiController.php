@@ -6,18 +6,29 @@ use App\Http\Controllers\Controller;
 use App\Models\Yokai;
 use App\Models\Danger;
 use App\Models\Pays;
+use App\Services\RestCountriesService;
 use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 class YokaiController extends Controller
 {
-    // Liste paginée des yōkais avec leur pays et leur danger
-    public function index(): View
+    // Liste paginée des yōkais avec leur pays, leur danger et le drapeau du pays
+    public function index(RestCountriesService $restCountries): View
     {
-        return view('admin.yokais.index', [
-            'yokais' => Yokai::with(['pays', 'danger'])->orderBy('id')->paginate(10),
-        ]);
+        $yokais = Yokai::with(['pays', 'danger'])->orderBy('id')->paginate(10);
+
+        // Un seul appel (ou une lecture du cache) par code pays distinct
+        $drapeaux = [];
+        foreach ($yokais as $yokai) {
+            $code = $yokai->pays?->code;
+
+            if ($code && !array_key_exists($code, $drapeaux)) {
+                $drapeaux[$code] = $restCountries->urlDrapeau($code);
+            }
+        }
+
+        return view('admin.yokais.index', compact('yokais', 'drapeaux'));
     }
 
     // Affiche le formulaire de création d'un yōkai
@@ -44,7 +55,7 @@ class YokaiController extends Controller
 
         return redirect()
             ->route('admin.yokais.index')
-            ->with('success', 'Yōkai créé avec succès !');
+            ->with('succes', 'Yōkai créé avec succès !');
     }
 
     // Affiche le formulaire de modification

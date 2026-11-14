@@ -1,0 +1,69 @@
+/* Barre et filtres */
+.filtres { margin-bottom: 1.2rem; }
+.ligne-recherche { display: flex; gap: .6rem; }
+.filtres input[type="search"] {
+    flex: 1;
+    padding: .6rem .8rem;
+    border: 1px solid var(--or, #b08d3c);
+    background: rgba(255, 255, 255, 0.6);
+    font-family: inherit;
+}
+.filtres button {
+    padding: .6rem 1.2rem;
+    border: 1px solid var(--shu, #b4282d);
+    background: var(--shu, #b4282d);
+    color: var(--washi, #f3ead7);
+    font-family: inherit;
+    cursor: pointer;
+}
+.ligne-filtres { display: flex; flex-wrap: wrap; gap: 1rem; }
+.ligne-filtres label { display: flex; flex-direction: column; font-size: .9rem; letter-spacing: .05em; }
+.ligne-filtres select {
+    min-width: 150px;
+    padding: .4rem;
+    border: 1px solid var(--or, #b08d3c);
+    background: rgba(255, 255, 255, 0.6);
+    font-family: inherit;
+}
+.reinit { font-size: .9rem; }
+.compteur { font-weight: 700; letter-spacing: .1em; }
+.erreur { color: var(--shu, #b4282d); }
+
+/* Cartes de résultats */
+.resultats { list-style: none; padding: 0; margin: 0 0 1.2rem; }
+.resultats li { margin-bottom: .8rem; }
+.carte {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border: 1px solid var(--or, #b08d3c);
+    background: rgba(255, 255, 255, 0.45);
+    color: inherit;
+    text-decoration: none;
+}
+.carte:hover { background: rgba(255, 255, 255, 0.75); color: inherit; }
+.carte img {
+    width: 130px;
+    height: 90px;
+    margin: 0;
+    border: 0;
+    outline: 0;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+.carte .texte { flex: 1; display: flex; flex-direction: column; padding: .4rem 0; }
+.carte em { color: var(--shu, #b4282d); font-style: normal; font-size: .9rem; }
+.carte .fleche { padding: 0 1rem; font-size: 1.6rem; color: var(--shu, #b4282d); }
+.vide { text-align: center; padding: 1rem; }
+
+/* Pagination */
+.pagination { display: flex; gap: .4rem; justify-content: center; list-style: none; padding: 0; }
+.pagination .page-link, .pagination span {
+    display: block;
+    padding: .4rem .8rem;
+    border: 1px solid var(--or, #b08d3c);
+    background: var(--washi, #f3ead7);
+    color: inherit;
+    text-decoration: none;
+}
+.pagination .active span { background: var(--shu, #b4282d); color: var(--washi, #f3ead7); }

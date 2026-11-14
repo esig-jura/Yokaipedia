@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\YokaiController;
 use App\Http\Controllers\LoginController;
-use App\Http\Controllers\Admin\YokaiController as AdminYokaiController;
+use App\Http\Controllers\Admin\YokaiAdminController;
 use App\Http\Middleware\EstAdmin;
 
 Route::get('/yokais', [YokaiController::class, 'index'])->name('yokais.index');
@@ -18,10 +18,10 @@ Route::middleware(['auth', EstAdmin::class])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
-        Route::get('/yokais', [AdminYokaiController::class, 'index'])->name('yokais.index');
-        Route::get('/yokais/create', [AdminYokaiController::class, 'create'])->name('yokais.create');
-        Route::post('/yokais', [AdminYokaiController::class, 'store'])->name('yokais.store');
-        Route::get('/yokais/{yokai}/edit', [AdminYokaiController::class, 'edit'])->name('yokais.edit');
-        Route::put('/yokais/{yokai}', [AdminYokaiController::class, 'update'])->name('yokais.update');
-        Route::delete('/yokais/{yokai}', [AdminYokaiController::class, 'destroy'])->name('yokais.destroy');
+        Route::get('/yokais', [YokaiAdminController::class, 'index'])->name('yokais.index');
+        Route::get('/yokais/create', [YokaiAdminController::class, 'create'])->name('yokais.create');
+        Route::post('/yokais', [YokaiAdminController::class, 'store'])->name('yokais.store');
+        Route::get('/yokais/{yokai}/edit', [YokaiAdminController::class, 'edit'])->name('yokais.edit');
+        Route::put('/yokais/{yokai}', [YokaiAdminController::class, 'update'])->name('yokais.update');
+        Route::delete('/yokais/{yokai}', [YokaiAdminController::class, 'destroy'])->name('yokais.destroy');
     });

@@ -11,7 +11,7 @@ use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
-class YokaiController extends Controller
+class YokaiAdminController extends Controller
 {
     // Liste paginée des yōkais avec leur pays, leur danger et le drapeau du pays
     public function index(RestCountriesService $restCountries): View

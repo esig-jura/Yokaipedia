@@ -1,7 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
-use App\Http\Controllers\Api\YokaiController;
+use App\Http\Controllers\Api\YokaiApiController;
 use App\Http\Middleware\EstAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -27,10 +27,10 @@ Route::middleware('auth:sanctum')->group(function () {
 
 // Routes réservées aux admins : créer, modifier, supprimer un yōkai
 Route::middleware(['auth:sanctum', EstAdmin::class])->group(function () {
-    Route::post('/yokai', [YokaiController::class, 'store']);
-    Route::put('/yokai/{id}', [YokaiController::class, 'update']);
-    Route::delete('/yokai/{id}', [YokaiController::class, 'destroy']);
+    Route::post('/yokai', [YokaiApiController::class, 'store']);
+    Route::put('/yokai/{id}', [YokaiApiController::class, 'update']);
+    Route::delete('/yokai/{id}', [YokaiApiController::class, 'destroy']);
 });
 
 // Recherche, filtre et tri des yōkais (publique)
-Route::get('/yokai/recherche', [YokaiController::class, 'recherche']);
+Route::get('/yokai/recherche', [YokaiApiController::class, 'recherche']);

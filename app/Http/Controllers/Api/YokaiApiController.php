@@ -9,7 +9,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
-class YokaiController extends Controller
+class YokaiApiController extends Controller
 {
     public function store(Request $request): JsonResponse
     {

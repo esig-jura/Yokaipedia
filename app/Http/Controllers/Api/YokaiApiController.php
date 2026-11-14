@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Yokai;
 use App\Http\Requests\RechercheYokaiRequest;
+use App\Services\WikipediaService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -60,5 +61,16 @@ class YokaiApiController extends Controller
             ->withQueryString();
 
         return response()->json($resultats);
+    }
+
+    // Fiche d'un yōkai (publique), enrichie d'un résumé Wikipédia
+    public function show(Yokai $yokai, WikipediaService $wikipedia): JsonResponse
+    {
+        $yokai->load(['pays', 'danger']);
+
+        return response()->json([
+            ...$yokai->toArray(),
+            'wikipedia' => $wikipedia->resume($yokai->wikipedia_titre),
+        ]);
     }
 }

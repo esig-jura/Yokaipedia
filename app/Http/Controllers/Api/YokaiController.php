@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Yokai;
+use App\Http\Requests\RechercheYokaiRequest;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -49,5 +50,15 @@ class YokaiController extends Controller
         Yokai::findOrFail($id)->delete();
 
         return response()->noContent();
+    }
+    // Recherche, filtre et tri (publique) : ?q=...&pays=...&danger=...&tri=...
+    public function recherche(RechercheYokaiRequest $request): JsonResponse
+    {
+        $resultats = Yokai::with(['pays', 'danger'])
+            ->recherche($request->validated())
+            ->paginate(6)
+            ->withQueryString();
+
+        return response()->json($resultats);
     }
 }

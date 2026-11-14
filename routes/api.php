@@ -31,3 +31,6 @@ Route::middleware(['auth:sanctum', EstAdmin::class])->group(function () {
     Route::put('/yokai/{id}', [YokaiController::class, 'update']);
     Route::delete('/yokai/{id}', [YokaiController::class, 'destroy']);
 });
+
+// Recherche, filtre et tri des yōkais (publique)
+Route::get('/yokai/recherche', [YokaiController::class, 'recherche']);

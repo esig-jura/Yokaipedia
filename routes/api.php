@@ -34,3 +34,6 @@ Route::middleware(['auth:sanctum', EstAdmin::class])->group(function () {
 
 // Recherche, filtre et tri des yōkais (publique)
 Route::get('/yokai/recherche', [YokaiApiController::class, 'recherche']);
+
+// Fiche d'un yōkai avec résumé Wikipédia (publique)
+Route::get('/yokai/{yokai}', [YokaiApiController::class, 'show'])->whereNumber('yokai');

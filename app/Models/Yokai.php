@@ -11,8 +11,7 @@ class Yokai extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['nom', 'description', 'image_url', 'faiblesse', 'pays_id', 'danger_id'];
-
+    protected $fillable = ['nom', 'description', 'image_url', 'faiblesse', 'wikipedia_titre', 'pays_id', 'danger_id'];
     public function pays(): BelongsTo
     {
         return $this->belongsTo(Pays::class);

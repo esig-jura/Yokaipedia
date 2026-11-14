@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Yokai;
+use App\Http\Requests\RechercheYokaiRequest;
 use Illuminate\View\View;
 
 class YokaiController extends Controller

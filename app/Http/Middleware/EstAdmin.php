@@ -17,7 +17,7 @@ class EstAdmin
     {
         $user = $request->user();
 
-        if (! $user || $user->role?->nom !== 'admin') {
+        if (! $user || ! $user->estAdmin()) {
             abort(403, 'Accès réservé aux administrateurs.');
         }
 

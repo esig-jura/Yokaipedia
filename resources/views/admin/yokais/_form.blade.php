@@ -17,6 +17,14 @@
 </p>
 
 <p>
+    <label for="wikipedia_titre">Titre de l'article Wikipédia (facultatif)</label>
+    <input type="text" id="wikipedia_titre" name="wikipedia_titre"
+           value="{{ old('wikipedia_titre', $yokai->wikipedia_titre ?? '') }}" maxlength="255">
+    <small>Titre exact sur fr.wikipedia.org, tel qu'il apparaît dans l'adresse (par exemple Kappa_(mythologie)).</small>
+    @error('wikipedia_titre') <strong class="erreur">{{ $message }}</strong> @enderror
+</p>
+
+<p>
     <label for="pays_id">Pays</label>
     <select id="pays_id" name="pays_id" required>
         <option value="">— Choisir —</option>

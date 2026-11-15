@@ -37,15 +37,15 @@
                 </td>
                 <td>{{ $yokai->danger?->niveau ?? '—' }}</td>
                 <td>
-                    @if($yokai->pays)
-                        @php $url = $drapeaux[$yokai->pays->code] ?? null; @endphp
-                        @if($url)
-                            <img src="{{ $url }}" alt="Drapeau {{ $yokai->pays->nom }}" height="16">
-                        @endif
-                        {{ $yokai->pays->nom }}
-                    @else
-                        —
-                    @endif
+                    <a href="{{ route('admin.yokais.edit', $yokai) }}" class="lien-action">Modifier</a>
+
+                    <form method="POST" action="{{ route('admin.yokais.destroy', $yokai) }}"
+                          class="form-supprimer"
+                          onsubmit="return confirm('Supprimer ce yōkai ?');">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit">Supprimer</button>
+                    </form>
                 </td>
             </tr>
         @empty

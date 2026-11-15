@@ -47,6 +47,7 @@ class YokaiAdminController extends Controller
             'nom' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
             'faiblesse' => ['nullable', 'string'],
+            'wikipedia_titre' => ['nullable', 'string', 'max:255'],
             'pays_id' => ['required', 'exists:pays,id'],
             'danger_id' => ['required', 'exists:dangers,id'],
         ]);
@@ -87,6 +88,7 @@ class YokaiAdminController extends Controller
             'nom' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
             'faiblesse' => ['nullable', 'string'],
+            'wikipedia_titre' => ['nullable', 'string', 'max:255'],
             'pays_id' => ['required', 'exists:pays,id'],
             'danger_id' => ['required', 'exists:dangers,id'],
         ];

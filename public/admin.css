@@ -119,6 +119,7 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 }
 .formulaire button { background: var(--shu); color: var(--washi); border-color: var(--shu); }
 .formulaire a { margin-left: .8rem; color: var(--shu); }
+.formulaire small { display: block; font-size: .85rem; opacity: .75; }
 
 /* Messages */
 .erreur { display: block; color: var(--shu); font-size: .9rem; }

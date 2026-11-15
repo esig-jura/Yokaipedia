@@ -27,7 +27,7 @@ class LoginController extends Controller
             $request->session()->regenerate();
 
             // Admin : back-office, utilisateur normal : liste publique
-            if (Auth::user()->role?->nom === 'admin') {
+            if (Auth::user()->estAdmin()) {
                 return redirect()->route('admin.yokais.index');
             }
 

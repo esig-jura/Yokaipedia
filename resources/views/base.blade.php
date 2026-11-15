@@ -21,7 +21,7 @@
             </a>
         </li>
         @auth
-            @if(auth()->user()->role?->nom === 'admin')
+            @if(auth()->user()->estAdmin())
                 <li><a href="{{ route('admin.yokais.index') }}">Administration</a></li>
             @endif
             <li class="nav-right">{{ auth()->user()->nom }}</li>

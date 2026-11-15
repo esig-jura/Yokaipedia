@@ -26,6 +26,12 @@ class User extends Authenticatable
      *
      * @return array<string, string>
      */
+
+    // Vrai si l'utilisateur a le rôle admin
+    public function estAdmin(): bool
+    {
+        return $this->role?->nom === 'admin';
+    }
     protected function casts(): array
     {
         return [

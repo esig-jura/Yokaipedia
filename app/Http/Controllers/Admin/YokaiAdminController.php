@@ -7,6 +7,7 @@ use App\Models\Yokai;
 use App\Models\Danger;
 use App\Models\Pays;
 use App\Services\RestCountriesService;
+use App\Services\WikipediaService;
 use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -59,13 +60,14 @@ class YokaiAdminController extends Controller
             ->with('succes', 'Yōkai créé avec succès !');
     }
 
-    // Affiche le formulaire de modification
-    public function edit(Yokai $yokai): View
+    // Affiche le formulaire de modification, avec un aperçu de l'article Wikipédia
+    public function edit(Yokai $yokai, WikipediaService $wikipedia): View
     {
         return view('admin.yokais.edit', [
             'yokai' => $yokai,
             'listePays' => Pays::orderBy('nom')->get(),
             'dangers' => Danger::orderBy('niveau')->get(),
+            'wikipedia' => $wikipedia->resume($yokai->wikipedia_titre),
         ]);
     }
 

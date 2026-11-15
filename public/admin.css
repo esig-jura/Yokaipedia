@@ -138,3 +138,17 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .form-supprimer { display: inline; }
 .form-supprimer button { border-color: var(--shu); color: var(--shu); }
 .form-supprimer button:hover { background: var(--shu); color: var(--washi); }
+
+/* Aperçu Wikipédia dans le formulaire de modification */
+.apercu {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    max-width: 600px;
+    margin: 1rem 0;
+    padding: .8rem;
+    border: 1px solid var(--or);
+    background: rgba(255, 255, 255, 0.45);
+}
+.apercu img { height: 110px; width: auto; max-width: 180px; object-fit: cover; }
+.apercu-vide { margin: 1rem 0; font-style: italic; opacity: .75; }

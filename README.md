@@ -1,58 +1,102 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Yokaipedia
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Yokaipedia est une application web de recensement des **yokai**, les créatures surnaturelles du folklore japonais. Elle permet de consulter un bestiaire, d'afficher la fiche détaillée d'une créature et de rechercher dans les archives.
 
-## About Laravel
+## Fonctionnalités
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Consultation du bestiaire des yokai
+- Affichage des informations détaillées : nom, origine, niveau de danger, description et faiblesse
+- Recherche publique dans les archives
+- Authentification des administrateurs
+- Gestion des yokai depuis un back-office réservé aux administrateurs
+- Interface inspirée des archives occultes et du folklore japonais
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Technologies utilisées
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Laravel 13**
+- **PHP 8.3 ou supérieur**
+- **Laravel Sanctum** pour l'authentification
+- **Blade** pour les vues
+- **Tailwind CSS 4**
+- **Vite** pour la compilation des assets
+- **SQLite** ou autre base de données compatible avec Laravel
 
-## Learning Laravel
+## Répartition du travail
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- **Néhémie** : réalisation des vues Blade de la page d'accueil et de la page de détail d'un yokai (`resources/views/yokai.blade.php` et `resources/views/detail.blade.php`).
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Installation
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Prérequis
 
-## Agentic Development
+- PHP 8.3 ou supérieur
+- Composer
+- Node.js et npm
+- Une base de données compatible avec Laravel
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### Mise en place
+
+Cloner le projet puis installer les dépendances :
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/esig-jura/Yokaipedia.git
+cd Yokaipedia
+composer install
+npm install
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Créer le fichier d'environnement et générer la clé de l'application :
 
-## Contributing
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Configurer la base de données dans le fichier `.env`, puis lancer les migrations :
 
-## Code of Conduct
+```bash
+php artisan migrate
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Compiler les assets :
 
-## Security Vulnerabilities
+```bash
+npm run build
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Lancer le projet en développement
 
-## License
+```bash
+composer run dev
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+L'application sera accessible à l'adresse indiquée par Laravel, généralement [http://localhost:8000](http://localhost:8000).
+
+Pour lancer séparément le serveur Laravel et Vite :
+
+```bash
+php artisan serve
+npm run dev
+```
+
+## Routes principales
+
+| Route | Description |
+| --- | --- |
+| `/yokais` | Liste des yokai recensés |
+| `/yokais/{id}` | Fiche détaillée d'un yokai |
+| `/recherche` | Recherche dans les archives |
+| `/login` | Connexion administrateur |
+| `/admin/yokais` | Gestion des yokai par les administrateurs |
+
+## Tests
+
+Lancer la suite de tests avec :
+
+```bash
+composer test
+```
+
+## Licence
+
+Ce projet est développé dans un cadre pédagogique. Sauf indication contraire, les éléments du projet sont distribués sous licence MIT.

@@ -24,6 +24,7 @@ Yokaipedia est une application web de recensement des **yokai**, les créatures 
 ## Répartition du travail
 
 - **Néhémie** : réalisation des vues Blade de la page d'accueil et de la page de détail d'un yokai (`resources/views/yokai.blade.php` et `resources/views/detail.blade.php`).
+- **Kaori** : réalisation du reste du projet, principalement le backend.
 
 ## Installation
 

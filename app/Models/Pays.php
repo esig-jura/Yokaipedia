@@ -9,7 +9,7 @@ class Pays extends Model
 {
     protected $table = 'pays';
 
-    protected $fillable = ['nom', 'info', 'nombre_habitants'];
+    protected $fillable = ['nom', 'code', 'info', 'nombre_habitants'];
 
     public function yokais(): HasMany
     {

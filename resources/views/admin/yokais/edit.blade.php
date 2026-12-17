@@ -20,7 +20,7 @@
         <p class="apercu-vide">Aucun aperçu Wikipédia (titre vide, introuvable, ou service indisponible).</p>
     @endif
 
-    <form method="POST" action="{{ route('admin.yokais.update', $yokai) }}" class="formulaire">
+    <form method="POST" action="{{ route('admin.yokais.update', $yokai) }}" class="formulaire" enctype="multipart/form-data">
         @csrf
         @method('PUT')
         @include('admin.yokais._form', ['bouton' => 'Enregistrer les modifications'])

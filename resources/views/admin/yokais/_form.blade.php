@@ -15,7 +15,15 @@
     <textarea id="faiblesse" name="faiblesse" rows="3">{{ old('faiblesse', $yokai->faiblesse ?? '') }}</textarea>
     @error('faiblesse') <strong class="erreur">{{ $message }}</strong> @enderror
 </p>
-
+<p>
+    <label for="image">Image (facultatif)</label>
+    @if($yokai->image_url ?? null)
+        <img src="{{ $yokai->image_url }}" alt="{{ $yokai->nom }}" width="120"><br>
+    @endif
+    <input type="file" id="image" name="image" accept=".jpg,.jpeg,.png,.webp">
+    <small>JPG, PNG ou WebP, 2 Mo max. Laisse vide pour garder l'image actuelle.</small>
+    @error('image') <strong class="erreur">{{ $message }}</strong> @enderror
+</p>
 <p>
     <label for="wikipedia_titre">Titre de l'article Wikipédia (facultatif)</label>
     <input type="text" id="wikipedia_titre" name="wikipedia_titre"

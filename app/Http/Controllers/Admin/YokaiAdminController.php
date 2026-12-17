@@ -3,14 +3,16 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Yokai;
 use App\Models\Danger;
 use App\Models\Pays;
+use App\Models\Yokai;
 use App\Services\RestCountriesService;
 use App\Services\WikipediaService;
-use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Illuminate\View\View;
 
 class YokaiAdminController extends Controller
 {
@@ -44,14 +46,12 @@ class YokaiAdminController extends Controller
     // Stocke un nouveau yōkai
     public function store(Request $request): RedirectResponse
     {
-        $donnees = $request->validate([
-            'nom' => ['required', 'string', 'max:255'],
-            'description' => ['required', 'string'],
-            'faiblesse' => ['nullable', 'string'],
-            'wikipedia_titre' => ['nullable', 'string', 'max:255'],
-            'pays_id' => ['required', 'exists:pays,id'],
-            'danger_id' => ['required', 'exists:dangers,id'],
-        ]);
+        $donnees = $request->validate($this->regles());
+        unset($donnees['image']);
+
+        if ($request->hasFile('image')) {
+            $donnees['image_url'] = $this->enregistrerImage($request);
+        }
 
         Yokai::create($donnees);
 
@@ -71,19 +71,40 @@ class YokaiAdminController extends Controller
         ]);
     }
 
-// Valide puis met à jour le yōkai
+    // Valide puis met à jour le yōkai
     public function update(Request $request, Yokai $yokai): RedirectResponse
     {
         $donnees = $request->validate($this->regles());
+        unset($donnees['image']);
+
+        $ancienne = null;
+        if ($request->hasFile('image')) {
+            $ancienne = $yokai->image_url;
+            $donnees['image_url'] = $this->enregistrerImage($request);
+        }
 
         $yokai->update($donnees);
+        $this->supprimerImage($ancienne);
 
         return redirect()
             ->route('admin.yokais.index')
             ->with('succes', 'Yōkai modifié.');
     }
 
-// Règles de validation communes à l'ajout et à la modification
+    // Supprime le yōkai et son image uploadée
+    public function destroy(Yokai $yokai): RedirectResponse
+    {
+        $image = $yokai->image_url;
+
+        $yokai->delete();
+        $this->supprimerImage($image);
+
+        return redirect()
+            ->route('admin.yokais.index')
+            ->with('succes', 'Yōkai supprimé.');
+    }
+
+    // Règles de validation communes à l'ajout et à la modification
     private function regles(): array
     {
         return [
@@ -93,15 +114,26 @@ class YokaiAdminController extends Controller
             'wikipedia_titre' => ['nullable', 'string', 'max:255'],
             'pays_id' => ['required', 'exists:pays,id'],
             'danger_id' => ['required', 'exists:dangers,id'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
-    // Supprime le yōkai
-    public function destroy(Yokai $yokai): RedirectResponse
-    {
-        $yokai->delete();
 
-        return redirect()
-            ->route('admin.yokais.index')
-            ->with('succes', 'Yōkai supprimé.');
+    private function enregistrerImage(Request $request): string
+    {
+        $chemin = $request->file('image')->store('yokais', 'public');
+
+        if ($chemin === false) {
+            abort(500, "L'image n'a pas pu être enregistrée.");
+        }
+
+        return '/storage/' . $chemin;
+    }
+
+    // Ne supprime que les images uploadées (pas celles de public/images)
+    private function supprimerImage(?string $url): void
+    {
+        if ($url && Str::startsWith($url, '/storage/yokais/')) {
+            Storage::disk('public')->delete(Str::after($url, '/storage/'));
+        }
     }
 }

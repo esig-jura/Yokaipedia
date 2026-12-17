@@ -5,7 +5,7 @@
         <h1>Ajouter un yōkai</h1>
     </div>
 
-    <form method="POST" action="{{ route('admin.yokais.store') }}" class="formulaire">
+    <form method="POST" action="{{ route('admin.yokais.store') }}" class="formulaire" enctype="multipart/form-data">
         @csrf
         @include('admin.yokais._form', ['bouton' => 'Enregistrer'])
     </form>

@@ -10,6 +10,13 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
+    // Utilisateur connecté, avec son rôle
+    public function user(Request $request): JsonResponse
+    {
+        return response()->json($request->user()->load('role'));
+    }
+
+    // Connexion : renvoie un token si l'email et le mot de passe sont valides
     public function login(Request $request): JsonResponse
     {
         $donnees = $request->validate([
@@ -28,6 +35,7 @@ class AuthController extends Controller
         return response()->json(['token' => $token]);
     }
 
+    // Déconnexion : supprime le token utilisé
     public function logout(Request $request): JsonResponse
     {
         $request->user()->currentAccessToken()->delete();

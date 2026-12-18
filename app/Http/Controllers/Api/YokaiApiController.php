@@ -12,6 +12,13 @@ use Illuminate\Http\Response;
 
 class YokaiApiController extends Controller
 {
+    // Liste de tous les yōkais, avec leur pays (publique)
+    public function index(): JsonResponse
+    {
+        return response()->json(Yokai::with('pays')->get());
+    }
+
+    // Création d'un yōkai (admin)
     public function store(Request $request): JsonResponse
     {
         $donnees = $request->validate([
@@ -28,6 +35,7 @@ class YokaiApiController extends Controller
         return response()->json($yokai, 201);
     }
 
+    // Mise à jour d'un yōkai (admin)
     public function update(Request $request, string $id): JsonResponse
     {
         $yokai = Yokai::findOrFail($id);
@@ -46,6 +54,7 @@ class YokaiApiController extends Controller
         return response()->json($yokai);
     }
 
+    // Suppression d'un yōkai (admin)
     public function destroy(string $id): Response
     {
         Yokai::findOrFail($id)->delete();
